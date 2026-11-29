@@ -1,5 +1,7 @@
 # Panduan Pakai (Endin & Ruslan)
 
+> Kalau mengambil dari GitHub, ikuti [README.md](README.md). Perintah `/...` dan update otomatis di bawah hanya tersedia jika folder `.claude` ada.
+
 ## Cara berbagi folder
 
 Memory ada di dalam folder ini, jadi **seluruh folder harus dibagikan dan disinkronkan**. Pilih salah satu:

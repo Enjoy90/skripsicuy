@@ -2,6 +2,9 @@
 
 Entri terbaru di paling atas.
 
+## 2026-11-29 (README)
+- Ditambahkan README.md berisi cara pakai untuk yang mengambil dari GitHub.
+
 ## 2026-11-29 (GitHub)
 - Proyek diunggah ke https://github.com/Enjoy90/skripsicuy (public, termasuk PDF).
 - Folder `.claude/` tidak diunggah. Dari clone, perintah `/lanjut`, `/cari-jurnal`, `/simpan-progres`, agent pencari jurnal, dan update status otomatis tidak tersedia. Minta AI membaca `AGENTS.md`, dan jalankan `scripts/sync-status.ps1` manual.
