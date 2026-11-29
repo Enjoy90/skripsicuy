@@ -1,0 +1,8 @@
+# Pengaturan lokal, tidak ikut ke GitHub
+.claude/
+
+# File sementara
+*.part
+~$*
+Thumbs.db
+desktop.ini
