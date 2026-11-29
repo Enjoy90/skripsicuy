@@ -1,4 +1,4 @@
-# Dijalankan AI di awal sesi: ambil perubahan terbaru dari GitHub lalu hitung ulang status
+# Dijalankan AI di awal sesi: ambil perubahan terbaru (repo sendiri dan repo teman) lalu hitung ulang status
 $ErrorActionPreference = 'Continue'
 Set-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
 
@@ -7,26 +7,42 @@ if (-not $git) { $git = Get-Item "$env:ProgramFiles\Git\cmd\git.exe", "$env:LOCA
 if (-not $git) { Write-Output 'GAGAL: Git belum terpasang.'; exit 1 }
 
 & $git config core.hooksPath scripts/githooks
+$remote = @(& $git remote)
 
 if (@(& $git diff --name-only --diff-filter=U).Count -gt 0) {
     Write-Output 'PERHATIAN: ada konflik yang belum diselesaikan. Selesaikan dulu sebelum bekerja.'
 } else {
-    & $git pull -q --rebase --autostash
-    if ($LASTEXITCODE -ne 0) {
-        & $git rebase --abort 2>$null
-        Write-Output 'PERHATIAN: gagal mengambil perubahan dari GitHub (bentrok atau tidak ada koneksi). File lokal mungkin belum terbaru.'
-    } elseif (@(& $git diff --name-only --diff-filter=U).Count -gt 0) {
-        Write-Output 'PERHATIAN: perubahan lokal bentrok dengan perubahan teman. Selesaikan konfliknya dulu.'
-    } else {
-        Write-Output 'Sudah mengambil versi terbaru dari GitHub.'
+    foreach ($r in @('origin', 'teman')) {
+        if ($remote -notcontains $r) { continue }
+        & $git fetch -q $r
+        if ($LASTEXITCODE -ne 0) { Write-Output "PERHATIAN: tidak bisa mengambil dari '$r' (koneksi atau alamat salah)."; continue }
+        if (-not (& $git rev-parse --verify --quiet "refs/remotes/$r/main")) { continue }
+        $baru = @(& $git rev-list "HEAD..$r/main").Count
+        if ($baru -eq 0) { Write-Output "Tidak ada perubahan baru dari '$r'."; continue }
+        $atribusi = @(& $git log "HEAD..$r/main" --format='%an <%ae>%n%B' | Select-String -Pattern 'co-authored-by:.*(claude|anthropic)|noreply@anthropic\.com')
+        if ($atribusi.Count -gt 0) {
+            Write-Output "PERHATIAN: commit dari '$r' memuat atribusi Claude. TIDAK digabung. Beri tahu user."
+            continue
+        }
+        & $git merge -q --no-edit --autostash "$r/main"
+        if ($LASTEXITCODE -ne 0) {
+            & $git merge --abort 2>$null
+            Write-Output "PERHATIAN: perubahan dari '$r' bentrok dengan punyamu. Belum digabung."
+        } else {
+            Write-Output "Berhasil mengambil $baru commit baru dari '$r'."
+        }
     }
+}
+
+if ($remote -notcontains 'teman') {
+    Write-Output "CATATAN: repo teman belum disambungkan. Jalankan sekali: git remote add teman <alamat repo teman>"
 }
 
 & powershell -NoProfile -ExecutionPolicy Bypass -File scripts/sync-status.ps1
 
 Write-Output ''
 Write-Output '5 commit terakhir:'
-& $git log -5 --date=format:'%Y-%m-%d %H:%M' --format='- %ad %s'
+& $git log -5 --no-merges --date=format:'%Y-%m-%d %H:%M' --format='- %ad %an: %s'
 
 $belum = @(& $git status --porcelain)
 if ($belum.Count -gt 0) {

@@ -6,37 +6,54 @@ Dikerjakan berdua: **Ruslan** (pemilik skripsi) dan **Endin** (membantu, penangg
 
 Repo ini berisi "memory" bersama. AI yang dipakai membacanya, memperbaruinya, dan mengirimnya ke GitHub secara otomatis.
 
-## Persiapan (sekali saja)
+## Alur kerja: dua repo
 
-1. Buat akun GitHub sendiri, kirim username ke pemilik repo, lalu **terima undangan collaborator**.
+1. Ruslan clone repo ini, bekerja, lalu push ke **repo GitHub miliknya sendiri**.
+2. Endin pull dari repo Ruslan, melanjutkan, lalu push ke repo ini.
+3. Begitu seterusnya. Tidak perlu saling mengundang, asalkan kedua repo publik.
+
+## Persiapan Ruslan (sekali saja)
+
+1. Buat akun GitHub, lalu buat repo baru bernama `skripsicuy`: pilih **Public**, **jangan** centang README.
 2. Install [Git](https://git-scm.com/downloads), VS Code, dan Claude Code (atau AI lain yang bisa membaca file dan menjalankan perintah).
-3. Buka terminal baru, jalankan satu per satu:
+3. Buka terminal baru, jalankan satu per satu (ganti bagian huruf besar):
 
 ```
 git clone https://github.com/Enjoy90/skripsicuy.git
 cd skripsicuy
-git config user.name "USERNAME-GITHUB-KAMU"
+git remote rename origin teman
+git remote add origin https://github.com/USERNAME-KAMU/skripsicuy.git
+git config user.name "USERNAME-KAMU"
 git config user.email "EMAIL-GITHUB-KAMU"
+git config core.hooksPath scripts/githooks
 git credential-manager github login
+git push -u origin main
 ```
 
-4. Buka folder `skripsicuy` di VS Code. Saat AI minta izin menjalankan skrip di folder `scripts/`, setujui.
+4. Kirim alamat repo kamu ke Endin.
+5. Buka folder `skripsicuy` di VS Code. Saat AI minta izin menjalankan skrip di folder `scripts/`, setujui.
+
+## Persiapan Endin (sekali saja)
+
+```
+git remote add teman https://github.com/USERNAME-RUSLAN/skripsicuy.git
+```
+
+Atau ketik ke AI: `sambungkan repo ruslan: <alamat>`.
 
 ## Cara kerja sehari-hari
 
-Cukup ketik salah satu perintah ini ke AI:
-
 | Ketik | Hasil |
 |---|---|
-| `gua ruslan, lanjut` | Ambil versi terbaru, rangkum sudah sampai mana |
-| `kerjain bagian gua` | Kerjakan bagian Ruslan |
-| `lanjutin bagian endin` | Lanjutkan bagian Endin dari posisi terakhir |
+| `gua ruslan, lanjut` / `gua endin, lanjut` | Ambil versi terbaru dari teman, rangkum sudah sampai mana |
+| `gua ruslan, lanjutin bab 1` | Lanjutkan Bab 1 dari posisi terakhir |
+| `kerjain bagian gua` | Kerjakan bagian sendiri |
 | `kerjain bab 2` | Kerjakan bab tertentu |
 | `cari jurnal bab 2` | Cari 20 jurnal beserta PDF |
 
 Pakai AI selain Claude Code? Awali sekali dengan: `Baca AGENTS.md dan ikuti aturannya.`
 
-Setelah selesai, AI otomatis memperbarui memory, commit, dan push. Pastikan muncul tulisan **BERHASIL tersimpan di GitHub**.
+Setelah selesai, AI otomatis memperbarui memory, commit, dan push ke repo sendiri. Pastikan muncul tulisan **BERHASIL tersimpan di GitHub**, lalu kabari teman.
 
 Kalau kamu mengubah file sendiri tanpa AI, ketik: `simpan perubahan gua`.
 

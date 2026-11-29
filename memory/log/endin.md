@@ -2,7 +2,13 @@
 
 Entri terbaru di paling atas.
 
-## 2026-11-29 (otomatisasi) - berlaku di atas entri di bawah
+## 2026-11-29 (dua repo) - berlaku di atas entri di bawah
+- Alur diubah: tiap orang push ke repo sendiri (`origin`) dan mengambil dari repo pasangan (`teman`). Tidak perlu mengundang collaborator.
+- `mulai.ps1` dan `simpan.ps1` disesuaikan, diuji pada dua repo tiruan.
+- Belum: alamat repo Ruslan belum ada, jadi remote `teman` di laptop Endin belum disambungkan.
+- Langkah berikutnya: Ruslan ikuti README, kirim alamat repo; Endin ketik `sambungkan repo ruslan: <alamat>`.
+
+## 2026-11-29 (otomatisasi)
 - Dikerjakan: `scripts/mulai.ps1` (ambil versi terbaru), `scripts/simpan.ps1` (commit dan push, menolak kalau log belum diisi), hook pembuang co-author AI, perintah singkat di CLAUDE.md, README baru. Diuji di repo tiruan.
 - Ruslan sekarang boleh melanjutkan Bab 1 atau bab lain.
 - Belum: Ruslan belum diundang sebagai collaborator; ganti jurnal 09, 14, 15; peta Bab 1; pra-survei; naskah.

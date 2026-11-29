@@ -33,16 +33,20 @@ if ($ubah.Count -gt 0) {
     if ($LASTEXITCODE -ne 0) { Write-Output 'GAGAL: commit tidak berhasil.'; exit 1 }
 }
 
-& $git pull -q --rebase
-if ($LASTEXITCODE -ne 0) {
-    & $git rebase --abort 2>$null
-    Write-Output 'GAGAL: bentrok dengan perubahan teman, atau tidak ada koneksi. Pekerjaanmu aman di commit lokal, belum terkirim.'
-    exit 3
+& $git fetch -q origin
+if ($LASTEXITCODE -ne 0) { Write-Output 'GAGAL: tidak bisa menghubungi repo origin. Pekerjaanmu aman di commit lokal.'; exit 4 }
+if (& $git rev-parse --verify --quiet refs/remotes/origin/main) {
+    & $git merge -q --no-edit origin/main
+    if ($LASTEXITCODE -ne 0) {
+        & $git merge --abort 2>$null
+        Write-Output 'GAGAL: bentrok dengan versi di GitHub. Pekerjaanmu aman di commit lokal, belum terkirim.'
+        exit 3
+    }
 }
 
 & $git push -q origin HEAD
 if ($LASTEXITCODE -ne 0) {
-    Write-Output 'GAGAL push. Soal login: jalankan "git credential-manager github login" di terminal biasa. Error 403: minta diundang sebagai collaborator.'
+    Write-Output 'GAGAL push. Soal login: jalankan "git credential-manager github login" di terminal biasa. Error 403: origin masih mengarah ke repo orang lain, lihat README.md.'
     exit 4
 }
 

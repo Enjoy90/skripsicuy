@@ -19,6 +19,14 @@ Gaya ngobrol: Bahasa Indonesia santai. Naskah skripsi: Bahasa Indonesia baku/aka
 2. Setelah itu baca ulang semua file `memory/` (yang ter-import bisa versi sebelum pull) dan entri teratas kedua log.
 3. Pastikan siapa yang bekerja (Endin atau Ruslan). Kalau belum disebut, tanyakan.
 
+## Dua repo
+
+- `origin` = repo GitHub milik orang yang bekerja. Semua push ke sini.
+- `teman` = repo GitHub pasangannya. `mulai.ps1` otomatis mengambil dan menggabungkan perubahannya.
+- Endin: `origin` = Enjoy90/skripsicuy, `teman` = repo Ruslan.
+- Ruslan: `origin` = repo Ruslan, `teman` = Enjoy90/skripsicuy.
+- Jika user memberi alamat repo teman dan remote `teman` belum ada: `git remote add teman <alamat>`, lalu jalankan `mulai.ps1`.
+
 ## Otomatis setiap selesai mengerjakan (tanpa diminta)
 
 Berlaku setiap ada file yang dibuat atau diubah, atau ada keputusan baru. Lakukan di giliran yang sama, jangan menunggu disuruh dan jangan hanya menawarkan:
@@ -34,7 +42,7 @@ Aturan git:
 - Commit dan push hanya lewat `scripts/simpan.ps1`.
 - Commit atas nama user saja. Jangan tambahkan `Co-Authored-By` atau atribusi AI apa pun.
 - Jangan pernah force push, reset hard, atau membuang perubahan orang lain.
-- Jika bentrok: `git pull --rebase`, gabungkan sehingga catatan kedua orang tetap ada, `git add` file-nya, `git -c core.editor=true rebase --continue`, lalu jalankan `simpan.ps1` lagi. Kalau isi naskah yang bentrok, tanyakan user.
+- Jika bentrok: pastikan pekerjaan lokal sudah di-commit, jalankan `git merge teman/main` (atau `origin/main`), gabungkan sehingga catatan kedua orang tetap ada, `git add` file-nya, `git commit --no-edit`, lalu jalankan `simpan.ps1`. Kalau isi naskah yang bentrok, tanyakan user.
 - Repo ini publik: jangan menulis nomor HP, email, alamat, atau identitas responden di file mana pun. Periksa juga metadata file Word.
 
 ## Perintah singkat
