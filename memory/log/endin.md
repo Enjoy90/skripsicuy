@@ -2,6 +2,12 @@
 
 Entri terbaru di paling atas.
 
+## 2026-11-29 (otomatisasi) - berlaku di atas entri di bawah
+- Dikerjakan: `scripts/mulai.ps1` (ambil versi terbaru), `scripts/simpan.ps1` (commit dan push, menolak kalau log belum diisi), hook pembuang co-author AI, perintah singkat di CLAUDE.md, README baru. Diuji di repo tiruan.
+- Ruslan sekarang boleh melanjutkan Bab 1 atau bab lain.
+- Belum: Ruslan belum diundang sebagai collaborator; ganti jurnal 09, 14, 15; peta Bab 1; pra-survei; naskah.
+- Langkah berikutnya: undang Ruslan, lalu Ruslan ketik `gua ruslan, lanjut`.
+
 ## 2026-11-29 (README)
 - Ditambahkan README.md berisi cara pakai untuk yang mengambil dari GitHub.
 

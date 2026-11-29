@@ -4,7 +4,41 @@
 
 Dikerjakan berdua: **Ruslan** (pemilik skripsi) dan **Endin** (membantu, penanggung jawab Bab 1).
 
-Repo ini berisi "memory" bersama supaya kedua orang, beserta AI yang dipakai, tetap satu arah.
+Repo ini berisi "memory" bersama. AI yang dipakai membacanya, memperbaruinya, dan mengirimnya ke GitHub secara otomatis.
+
+## Persiapan (sekali saja)
+
+1. Buat akun GitHub sendiri, kirim username ke pemilik repo, lalu **terima undangan collaborator**.
+2. Install [Git](https://git-scm.com/downloads), VS Code, dan Claude Code (atau AI lain yang bisa membaca file dan menjalankan perintah).
+3. Buka terminal baru, jalankan satu per satu:
+
+```
+git clone https://github.com/Enjoy90/skripsicuy.git
+cd skripsicuy
+git config user.name "USERNAME-GITHUB-KAMU"
+git config user.email "EMAIL-GITHUB-KAMU"
+git credential-manager github login
+```
+
+4. Buka folder `skripsicuy` di VS Code. Saat AI minta izin menjalankan skrip di folder `scripts/`, setujui.
+
+## Cara kerja sehari-hari
+
+Cukup ketik salah satu perintah ini ke AI:
+
+| Ketik | Hasil |
+|---|---|
+| `gua ruslan, lanjut` | Ambil versi terbaru, rangkum sudah sampai mana |
+| `kerjain bagian gua` | Kerjakan bagian Ruslan |
+| `lanjutin bagian endin` | Lanjutkan bagian Endin dari posisi terakhir |
+| `kerjain bab 2` | Kerjakan bab tertentu |
+| `cari jurnal bab 2` | Cari 20 jurnal beserta PDF |
+
+Pakai AI selain Claude Code? Awali sekali dengan: `Baca AGENTS.md dan ikuti aturannya.`
+
+Setelah selesai, AI otomatis memperbarui memory, commit, dan push. Pastikan muncul tulisan **BERHASIL tersimpan di GitHub**.
+
+Kalau kamu mengubah file sendiri tanpa AI, ketik: `simpan perubahan gua`.
 
 ## Isi repo
 
@@ -12,78 +46,22 @@ Repo ini berisi "memory" bersama supaya kedua orang, beserta AI yang dipakai, te
 |---|---|
 | [memory/01-alur-berpikir.md](memory/01-alur-berpikir.md) | Variabel, kerangka, segitiga terbalik, rumusan masalah |
 | [memory/02-progres-penulisan.md](memory/02-progres-penulisan.md) | Sudah sampai mana |
-| [memory/03-status-referensi.md](memory/03-status-referensi.md) | Jumlah jurnal per bab (dibuat otomatis oleh skrip) |
 | [memory/04-keputusan.md](memory/04-keputusan.md) | Keputusan dan hal yang belum diputuskan |
 | [memory/05-aturan-referensi.md](memory/05-aturan-referensi.md) | Syarat jurnal dan cara penamaan |
 | [memory/log/](memory/log/) | Catatan kerja tiap orang |
 | `referensi/<nama>/bab-N/` | PDF jurnal, dengan catatannya di subfolder `catatan/` |
 | `bab/bab-N/` | Naskah dan bahan tiap bab |
 | `pedoman/` | Pedoman skripsi kampus |
-| `scripts/` | Skrip Windows untuk status referensi dan unduh PDF |
+| `scripts/` | Skrip Windows: `mulai`, `simpan`, status referensi, unduh PDF |
 
-## Cara pakai
-
-### 1. Persiapan (sekali saja)
-
-1. Install [Git](https://git-scm.com/downloads) dan editor, misalnya VS Code.
-2. Minta diundang sebagai collaborator supaya bisa push.
-3. Di terminal:
-
-```
-git clone https://github.com/Enjoy90/skripsicuy.git
-cd skripsicuy
-git config user.name "NAMA-GITHUB-KAMU"
-git config user.email "EMAIL-GITHUB-KAMU"
-```
-
-### 2. Sebelum mulai kerja
-
-```
-git pull
-```
-
-Lalu buka folder ini dengan asisten AI yang bisa membaca file, dan kirim:
-
-> Baca AGENTS.md dan ikuti aturannya. Saya Ruslan. Rangkum sudah sampai mana, siapa mengerjakan apa, dan apa langkah berikutnya. Jangan tulis apa pun dulu.
-
-Ganti "Ruslan" dengan "Endin" sesuai siapa yang bekerja.
-
-### 3. Mencari jurnal
-
-Target 20 jurnal per bab, wajib ada PDF asli.
-
-> Cari jurnal untuk Bab 2 sesuai memory/05-aturan-referensi.md. Simpan PDF di referensi/ruslan/bab-2/ dan catatannya di subfolder catatan/. Jangan mengarang. Kalau kurang dari 20, laporkan.
-
-Menambah jurnal sendiri: taruh PDF di folder bab milikmu, lalu minta AI membuatkan catatan dari `referensi/_template-kartu.md`.
-
-### 4. Cek status referensi (Windows)
-
-```
-powershell -ExecutionPolicy Bypass -File scripts/sync-status.ps1
-```
-
-### 5. Selesai kerja
-
-Minta AI:
-
-> Simpan progres: perbarui memory/02-progres-penulisan.md, tambahkan entri di memory/log/ruslan.md, catat keputusan baru, lalu jalankan scripts/sync-status.ps1.
-
-Kemudian kirim ke GitHub:
-
-```
-git add -A
-git commit -m "jelaskan singkat yang dikerjakan"
-git push
-```
+Status jumlah jurnal dibuat otomatis di tiap laptop (`memory/03-status-referensi.md`).
 
 ## Aturan penting
 
-- `git pull` dulu sebelum mengedit, `git push` setelah selesai.
-- Hindari mengedit file yang sama secara bersamaan.
-- Tiap orang hanya menulis log dan folder referensi miliknya.
+- Jangan mengerjakan file naskah yang sama secara bersamaan.
 - Dilarang mengarang jurnal, kutipan, angka, atau data pra-survei.
 - Baca sendiri jurnalnya sebelum disitasi.
-- Naskah Bab 1 belum ditulis, menunggu aba-aba Endin.
+- Repo ini publik: jangan menaruh data pribadi atau identitas responden.
 
 ## Bahan Bab 1 yang tersedia
 

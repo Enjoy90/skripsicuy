@@ -10,6 +10,8 @@ Tambahkan di baris bawah tabel. Jangan hapus keputusan lama; kalau berubah, tuli
 | 2026-11-29 | Setiap bab didukung 20 jurnal; folder referensi dipisah per orang | Endin |
 | 2026-11-29 | Referensi harus berupa PDF jurnal asli; catatan dipisah ke subfolder `catatan/` | Endin |
 | 2026-11-29 | Repo GitHub Enjoy90/skripsicuy public, PDF ikut; `.claude/` tidak diunggah; commit hanya atas nama Endin, tanpa co-author | Endin |
+| 2026-11-29 | Ruslan boleh mengerjakan bagian Endin (termasuk naskah Bab 1); menggantikan catatan 'tunggu aba-aba Endin' | Endin |
+| 2026-11-29 | Memory diperbarui dan di-push otomatis setiap selesai mengerjakan; commit atas nama orang yang bekerja, tanpa co-author AI | Endin |
 
 ## Belum diputuskan
 

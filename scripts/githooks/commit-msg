@@ -1,0 +1,4 @@
+#!/bin/sh
+# Commit hanya atas nama orang yang bekerja: buang baris atribusi AI
+sed -i.bak -E -e '/^[Cc]o-[Aa]uthored-[Bb]y:.*([Cc]laude|[Aa]nthropic)/d' -e '/Generated with.*Claude/d' "$1"
+rm -f "$1.bak"

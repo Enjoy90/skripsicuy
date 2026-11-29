@@ -1,6 +1,9 @@
 # Pengaturan lokal, tidak ikut ke GitHub
 .claude/
 
+# Dibuat otomatis oleh scripts/sync-status.ps1 di tiap laptop
+memory/03-status-referensi.md
+
 # File sementara
 *.part
 ~$*
