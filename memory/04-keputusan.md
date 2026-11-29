@@ -13,6 +13,7 @@ Tambahkan di baris bawah tabel. Jangan hapus keputusan lama; kalau berubah, tuli
 | 2026-11-29 | Ruslan boleh mengerjakan bagian Endin (termasuk naskah Bab 1); menggantikan catatan 'tunggu aba-aba Endin' | Endin |
 | 2026-11-29 | Memory diperbarui dan di-push otomatis setiap selesai mengerjakan; commit atas nama orang yang bekerja, tanpa co-author AI | Endin |
 | 2026-11-29 | Alur dua repo: Ruslan clone repo Endin dan push ke repo miliknya; Endin pull dari repo Ruslan. Tanpa collaborator | Endin |
+| 2026-11-29 | Serah terima: Ruslan mengerjakan Bab 1, dicatat sebagai bagian Endin (log, folder referensi, progres PJ Endin) dengan keterangan dikerjakan Ruslan | Endin |
 
 ## Belum diputuskan
 

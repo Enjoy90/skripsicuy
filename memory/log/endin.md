@@ -2,7 +2,12 @@
 
 Entri terbaru di paling atas.
 
-## 2026-11-29 (dua repo) - berlaku di atas entri di bawah
+## 2026-11-29 (serah terima Bab 1 ke Ruslan) - berlaku di atas entri di bawah
+- Bab 1 (bagian Endin) diserahkan untuk dikerjakan Ruslan. Hasilnya tetap dicatat di log ini dan di `referensi/endin/`.
+- Urutan sisa pekerjaan: (1) ganti jurnal 09, 14, 15; (2) peta poin latar belakang; (3) pra-survei dan rekap; (4) naskah 1.1-1.4.
+- Ruslan perlu menyetujui rumusan masalah dan mencari pedoman kampus.
+
+## 2026-11-29 (dua repo)
 - Alur diubah: tiap orang push ke repo sendiri (`origin`) dan mengambil dari repo pasangan (`teman`). Tidak perlu mengundang collaborator.
 - `mulai.ps1` dan `simpan.ps1` disesuaikan, diuji pada dua repo tiruan.
 - Belum: alamat repo Ruslan belum ada, jadi remote `teman` di laptop Endin belum disambungkan.

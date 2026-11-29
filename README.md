@@ -46,7 +46,7 @@ Atau ketik ke AI: `sambungkan repo ruslan: <alamat>`.
 | Ketik | Hasil |
 |---|---|
 | `gua ruslan, lanjut` / `gua endin, lanjut` | Ambil versi terbaru dari teman, rangkum sudah sampai mana |
-| `gua ruslan, lanjutin bab 1` | Lanjutkan Bab 1 dari posisi terakhir |
+| `gua ruslan, lanjutin bab 1` | Serah terima: Ruslan mengerjakan Bab 1, tercatat sebagai bagian Endin sampai selesai |
 | `kerjain bagian gua` | Kerjakan bagian sendiri |
 | `kerjain bab 2` | Kerjakan bab tertentu |
 | `cari jurnal bab 2` | Cari 20 jurnal beserta PDF |

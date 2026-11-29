@@ -1,10 +1,13 @@
 # Dijalankan AI setiap selesai mengerjakan sesuatu: commit dan push ke GitHub
 param(
     [Parameter(Mandatory = $true)][ValidateSet('endin', 'ruslan')][string]$Nama,
-    [Parameter(Mandatory = $true)][string]$Pesan
+    [Parameter(Mandatory = $true)][string]$Pesan,
+    # Diisi jika orang lain mengerjakan bagian milik -Nama (serah terima)
+    [ValidateSet('endin', 'ruslan')][string]$Pelaksana
 )
 
 $ErrorActionPreference = 'Continue'
+$Label = if ($Pelaksana -and $Pelaksana -ne $Nama) { "$Nama (dikerjakan $Pelaksana)" } else { $Nama }
 Set-Location -LiteralPath (Split-Path $PSScriptRoot -Parent)
 
 $git = (Get-Command git -ErrorAction SilentlyContinue).Source
@@ -29,7 +32,7 @@ if ($ubah.Count -gt 0) {
         exit 2
     }
     & $git add -A
-    & $git commit -q -m "${Nama}: $Pesan"
+    & $git commit -q -m "${Label}: $Pesan"
     if ($LASTEXITCODE -ne 0) { Write-Output 'GAGAL: commit tidak berhasil.'; exit 1 }
 }
 
@@ -50,4 +53,4 @@ if ($LASTEXITCODE -ne 0) {
     exit 4
 }
 
-Write-Output "BERHASIL tersimpan di GitHub: ${Nama}: $Pesan"
+Write-Output "BERHASIL tersimpan di GitHub: ${Label}: $Pesan"

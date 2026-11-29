@@ -7,7 +7,7 @@ Status yang dipakai: `belum` / `dikerjakan` / `draf` / `revisi` / `selesai`
 ## Posisi sekarang
 
 - Tahap: **Siap diteruskan.** Persiapan Bab 1 sebagian selesai, naskah belum ditulis
-- Langkah berikutnya: Ruslan boleh melanjutkan Bab 1 atau mengerjakan bagiannya. Baca log Endin
+- Langkah berikutnya: **serah terima Bab 1.** Ruslan melanjutkan bagian Endin; hasilnya dicatat sebagai bagian Endin. Mulai dari log Endin
 
 ## Rincian
 

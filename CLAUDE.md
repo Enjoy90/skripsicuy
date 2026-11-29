@@ -45,13 +45,26 @@ Aturan git:
 - Jika bentrok: pastikan pekerjaan lokal sudah di-commit, jalankan `git merge teman/main` (atau `origin/main`), gabungkan sehingga catatan kedua orang tetap ada, `git add` file-nya, `git commit --no-edit`, lalu jalankan `simpan.ps1`. Kalau isi naskah yang bentrok, tanyakan user.
 - Repo ini publik: jangan menulis nomor HP, email, alamat, atau identitas responden di file mana pun. Periksa juga metadata file Word.
 
+## Serah terima: Ruslan mengerjakan bagian Endin
+
+Berlaku otomatis setiap Ruslan mengerjakan baris progres yang PJ-nya Endin (saat ini Bab 1). Pekerjaan tetap tercatat sebagai **bagian Endin**:
+
+- Lanjutkan dari posisi terakhir di `memory/log/endin.md`.
+- Log ditulis di `memory/log/endin.md`, entri paling atas berjudul `## YYYY-MM-DD (bagian Endin, dikerjakan Ruslan)`.
+- Jurnal baru ditaruh di `referensi/endin/bab-N/`, penamaan `B<bab>-END-<nomor>`, `dicatat_oleh: Ruslan`.
+- Di `02-progres-penulisan.md`, kolom PJ tetap `Endin`. Perbarui status dan tulis "dikerjakan Ruslan" di catatan.
+- Simpan dengan `scripts/simpan.ps1 -Nama endin -Pelaksana ruslan -Pesan "..."`.
+- Status `selesai` hanya jika bagian itu benar-benar lengkap dan tidak ada lagi `[BUTUH DATA]`. Kalau belum, tulis `draf` beserta yang masih kurang.
+- Jika semua baris Bab 1 sudah `selesai`, tulis di "Posisi sekarang": **Bagian Endin (Bab 1) selesai, dikerjakan Ruslan**, lalu langkah berikutnya untuk bagian Ruslan.
+
 ## Perintah singkat
 
 | User mengetik | Yang dilakukan AI |
 |---|---|
 | `gua ruslan, lanjut` / `gua endin, lanjut` | Jalankan langkah awal sesi, rangkum posisi, usulkan langkah berikutnya, tunggu pilihan user |
 | `kerjain bagian gua` | Ambil baris berstatus belum/dikerjakan milik user di progres; kalau pembagiannya belum ada, tanyakan bab mana. Kerjakan, lalu simpan otomatis |
-| `kerjain bab N` / `lanjutin bagian endin` | Kerjakan bagian itu dari posisi terakhir, lalu simpan otomatis |
+| `gua ruslan, lanjutin bab 1` / `lanjutin bagian endin` | Mode serah terima di atas: kerjakan dari posisi terakhir, catat sebagai bagian Endin, simpan otomatis |
+| `kerjain bab N` | Kerjakan bab itu dari posisi terakhir, lalu simpan otomatis. Kalau PJ-nya Endin dan user Ruslan, pakai mode serah terima |
 | `cari jurnal bab N` | Cari sampai 20 jurnal dengan PDF sesuai aturan referensi, simpan di folder user, lalu simpan otomatis |
 
 Perintah di atas sudah merupakan izin untuk mengerjakan dan menyimpan ke GitHub.
@@ -71,7 +84,7 @@ Perintah di atas sudah merupakan izin untuk mengerjakan dan menyimpan ke GitHub.
 - Sitasi di naskah hanya boleh dari kartu referensi yang `terverifikasi: ya`, atau dari buku/sumber data yang sumbernya jelas dan sudah dicek.
 - Jangan menulis naskah bab sebelum diminta.
 - `memory/03-status-referensi.md` dibuat otomatis oleh skrip di tiap laptop. Jangan diedit manual.
-- Setiap orang hanya menulis log miliknya sendiri. Jurnal baru ditaruh di folder referensi orang yang mencarinya, termasuk saat mengerjakan bagian teman.
+- Log dan folder referensi mengikuti **pemilik bagian** yang sedang dikerjakan (lihat serah terima).
 
 ## Peta folder
 
